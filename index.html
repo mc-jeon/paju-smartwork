@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>파주 AI 스마트워크 2기 — 역량 강화 풀패키지</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      var(--fc-dark): #0a0b10;
+      var(--fc-dark-surface): #1e2433;
+      var(--fc-primary): #2563eb; 
+      var(--fc-secondary): #06b6d4; 
+      var(--fc-gradient): linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+      var(--bg-light): #ffffff;
+      var(--bg-gray): #f8fafc;
+      var(--text-main): #0f172a;
+      var(--text-muted): #64748b;
+      var(--border): #e2e8f0;
+      var(--warn): #ef4444;
+      var(--warn-light): #fef2f2;
+      var(--success): #10b981;
+      var(--success-light): #ecfdf5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.02em; 
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: #0a0b10;
+      color: #ffffff;
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 5rem 2rem 4rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(6, 182, 212, 0.15);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      color: #22d3ee;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 6px 16px;
+      border-radius: 4px;
+      margin-bottom: 1.75rem;
+    }
+    .hero-main-img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto 2rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .hero h1 {
+      font-size: clamp(32px, 7vw, 50px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+      color: #ffffff;
+      word-break: keep-all;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+      max-width: 550px;
+      word-break: keep-all;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 2.5rem;
+    }
+    .meta-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 14px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    .cta-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 8px; 
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+      text-align: center;
+    }
+    .cta-primary:hover { 
+      transform: translateY(-2px); 
+      box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+    }
+    .cta-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-qr {
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-qr img {
+      width: 80px;
+      height: 80px;
+      display: block;
+      border-radius: 4px;
+    }
+    .hero-note {
+      margin-top: 24px;
+      font-size: 14px;
+      color: #06b6d4;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 1;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+    .section:nth-child(even) {
+      max-width: 100%;
+      background: #f8fafc;
+    }
+    .section:nth-child(even) .section-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .label {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #2563eb;
+      background: rgba(37, 99, 235, 0.1);
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 1.25rem;
+    }
+    .label.warn { color: #ef4444; background: #fef2f2; }
+    .label.dark { color: #ffffff; background: #0a0b10; }
+
+    h2 {
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #0f172a;
+      margin-bottom: 1.25rem;
+      word-break: keep-all;
+    }
+    p {
+      font-size: 16px;
+      color: #64748b;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      word-break: keep-all;
+    }
+    p:last-child { margin-bottom: 0; }
+    b { color: #0f172a; font-weight: 700; }
+
+    /* ── PAIN ── */
+    .pain-list { display: flex; flex-direction: column; gap: 12px; margin-top: 2rem; }
+    .pain-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #ef4444;
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 15px;
+      color: #0f172a;
+      font-weight: 500;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .pain-icon { font-size: 18px; margin-top: 1px; flex-shrink: 0; }
+
+    /* ── AUTHORITY ── */
+    .auth-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 2.5rem;
+      align-items: center;
+    }
+    .auth-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    .auth-num {
+      font-size: 24px;
+      font-weight: 800;
+      color: #2563eb;
+      margin-bottom: 6px;
+    }
+    .auth-label { font-size: 14px; color: #64748b; font-weight: 500; }
+    .auth-image-original { width: 228px; height: 275px; max-width: 100%; object-fit: contain; display: block; margin: 0 auto; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); }
+
+    /* ── CURRICULUM ── */
+    .curriculum-header {
+      background: #1e2433;
+      color: #ffffff;
+      border-radius: 12px 12px 0 0;
+      padding: 1.25rem 1.75rem;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .curriculum-header span { color: #06b6d4; }
+    .curriculum-body {
+      border: 1px solid #e2e8f0;
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .curriculum-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      font-size: 15px;
+      font-weight: 500;
+      color: #0f172a;
+    }
+    .curriculum-item:nth-child(even) { border-right: none; }
+    .curriculum-item:nth-last-child(-n+2) { border-bottom: none; }
+    .curriculum-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #2563eb;
+      flex-shrink: 0;
+    }
+    .special-row {
+      background: #f8fafc;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: #0f172a;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .new-badge {
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    /* ── STEPS ── */
+    .step-list { display: flex; flex-direction: column; gap: 0; margin-top: 2rem; position: relative; }
+    .step-list::before {
+      content: '';
+      position: absolute;
+      left: 23px;
+      top: 24px;
+      bottom: 24px;
+      width: 2px;
+      background: #e2e8f0;
+    }
+    .step-item {
+      display: flex;
+      gap: 20px;
+      padding: 0 0 2.5rem;
+      position: relative;
+    }
+    .step-item:last-child { padding-bottom: 0; }
+    .step-num {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: #0a0b10;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .step-content { padding-top: 10px; }
+    .step-title { font-size: 18px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+    .step-desc { font-size: 15px; color: #64748b; line-height: 1.6; }
+
+    /* ── QUOTE ── */
+    .quote-list { display: flex; flex-direction: column; gap: 16px; margin-top: 2rem; }
+    .quote-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.75rem 2rem;
+      position: relative;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    .quote-mark {
+      font-size: 48px;
+      color: rgba(37, 99, 235, 0.2);
+      line-height: 0;
+      position: absolute;
+      top: 38px;
+      left: 20px;
+      font-family: serif;
+    }
+    .quote-text {
+      font-size: 16px;
+      color: #0f172a;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+    .quote-name { font-size: 14px; color: #64748b; font-weight: 700; }
+
+    /* ── WARNING ── */
+    .warn-box {
+      background: #1e2433;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+      border-left: 6px solid #06b6d4;
+    }
+    .warn-box h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #06b6d4;
+      margin-bottom: 12px;
+    }
+    .warn-box p { color: #cbd5e1; margin: 0; font-size: 15px; line-height: 1.7; }
+
+    /* ── SUCCESS LIST ── */
+    .success-list { display: flex; flex-direction: column; gap: 12px; margin: 2rem 0; }
+    .success-item {
+      display: flex;
+      gap: 14px;
+      background: #ecfdf5;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #065f46;
+    }
+    .check-icon { font-size: 16px; flex-shrink: 0; color: #10b981; }
+
+    /* ── INFO TABLE ── */
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2rem;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .info-table tr { border-bottom: 1px solid #e2e8f0; }
+    .info-table tr:last-child { border-bottom: none; }
+    .info-table td {
+      padding: 16px 20px;
+      font-size: 15px;
+    }
+    .info-table td:first-child {
+      font-weight: 700;
+      color: #0f172a;
+      background: #f8fafc;
+      width: 110px;
+      white-space: nowrap;
+      border-right: 1px solid #e2e8f0;
+    }
+    .info-table td:last-child { color: #64748b; font-weight: 500; }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: #0a0b10;
+      padding: 6rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .final-cta h2 {
+      color: #ffffff;
+      font-size: clamp(28px, 6vw, 40px);
+      margin-bottom: 1.5rem;
+    }
+    .final-cta p { color: #94a3b8; margin-bottom: 2.5rem; font-size: 17px; }
+    .final-cta .cta-primary { font-size: 18px; padding: 20px 48px; }
+    .final-note { font-size: 14px; color: #475569; margin-top: 20px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #000000;
+      color: #475569;
+      text-align: center;
+      padding: 2rem;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    footer a { color: #06b6d4; text-decoration: none; font-weight: 700; }
+
+    @media (max-width: 600px) {
+      .auth-grid { grid-template-columns: 1fr; gap: 20px; }
+      .curriculum-grid { grid-template-columns: 1fr; }
+      .curriculum-item:nth-child(even) { border-right: 1px solid #e2e8f0; }
+      .curriculum-item:nth-last-child(-n+2) { border-bottom: 1px solid #e2e8f0; }
+      .curriculum-item:last-child { border-bottom: none; }
+      .hero-inner { padding: 4rem 1.5rem 3rem; }
+      .section { padding: 3.5rem 1.5rem; }
+      .info-table td { padding: 14px; }
+      .info-table td:first-child { width: 90px; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      파주 AI 스마트워크 2기 · 2026년 4월 29일 개강
+    </div>
+    <img src="https://ai.esmplus.com/trendsquad/main.jpg" alt="파주 AI 스마트워크 메인 이미지" class="hero-main-img">
+    <h1>AI가 뭔지는 알겠는데<br><em>우리 사업에</em><br>어떻게 써야 할지 모르겠다면</h1>
+    <p class="hero-sub">SNS 홍보, 홍보 영상, 문서 작성까지 — AI로 혼자 다 처리하는 대표님들이 파주에 생기고 있습니다.</p>
+    <div class="hero-meta">
+      <div class="meta-chip"><span class="icon">📅</span> 4/29(수) 개강 · 매주 목요일</div>
+      <div class="meta-chip"><span class="icon">⏱</span> 총 8주 과정 18:30–20:00</div>
+      <div class="meta-chip"><span class="icon">📍</span> (주) 가꿈미디어</div>
+      <div class="meta-chip"><span class="icon">💻</span> 개인 노트북 지참</div>
+    </div>
+    <div class="cta-wrapper">
+      <a href="https://docs.google.com/forms/d/1DYH6nBeppF5sCkSc0THy55xIr6PNet5riqIQ8UIa1U8/edit" target="_blank" class="cta-primary">지금 수강 신청하기</a>
+      <div class="hero-qr">
+        <img src="https://ai.esmplus.com/trendsquad/%ED%8C%8C%EC%A3%BC%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%9B%8C%ED%81%AC2%EA%B8%B0%EC%B0%B8%EA%B0%80%EC%8B%A0%EC%B2%AD%EC%84%9C.png" alt="수강신청 QR코드">
+      </div>
+    </div>
+    <p class="hero-note">문의 · 신청: bobos.digion@gmail.com · 주최 가꿈미디어 · 주관 디지:온</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <span class="label warn">혹시 이런 상황인가요?</span>
+    <h2>대표님 혼자 다 하면서<br>이런 고민 하고 계신 거 아닌가요?</h2>
+    <p>아래 한 문장이라도 해당된다면, 이 교육은 대표님을 위한 겁니다.</p>
+    <div class="pain-list">
+      <div class="pain-item"><span class="pain-icon">😤</span>"챗GPT 써봤는데 그냥 검색이랑 뭐가 다른지 모르겠다"</div>
+      <div class="pain-item"><span class="pain-icon">😓</span>"SNS 글 하나 쓰는 데 한 시간씩 걸린다, 홍보 영상은 엄두도 못 낸다"</div>
+      <div class="pain-item"><span class="pain-icon">😩</span>"직원도 없는데 AI까지 배울 시간이 어디 있냐"</div>
+      <div class="pain-item"><span class="pain-icon">😤</span>"유튜브로 혼자 공부하다가 무슨 말인지 몰라서 포기했다"</div>
+      <div class="pain-item"><span class="pain-icon">😟</span>"경쟁 상대들은 뭔가 빠르게 움직이는 것 같은데 나만 뒤처지는 느낌"</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <span class="label">강사 소개</span>
+    <h2>각 분야의<br>현업 전문가가 직접 가르쳐 드립니다.</h2>
+    <p>"AI 어렵지 않나요?" </p>
+    <p>1기 파주 대표님들도 똑같이 물으셨습니다</p>
+    <p>저희는 사업에 직접 AI를 적용해 본 경험으로 무장한<br>현업의 전문가들이 쉽게 사용하실 수 있게 알려드립니다.</p>
+    <p>1기 수료하신 대표님들이 증명해주셨습니다.</p>
+    <p><b>"이제는 AI가 두렵지 않다"</b></p>
+    <p>그 경험을 파주 지역 대표님들과 나눠왔고, 이번이 벌써 2기입니다. <br>언론에도 소개됐고, 수료하신 분들의 후기가 다음 기수를 만들고 있습니다.</p>
+    <div class="auth-grid">
+      <div style="text-align: center;">
+        <img src="https://ai.esmplus.com/trendsquad/icon_1.jpg" alt="전문가 아이콘 1" class="auth-image-original">
+      </div>
+      <div style="text-align: center;">
+        <img src="https://ai.esmplus.com/trendsquad/icon_2.jpg" alt="전문가 아이콘 2" class="auth-image-original">
+      </div>
+      <div style="text-align: center;">
+        <img src="https://ai.esmplus.com/trendsquad/icon_3.jpg" alt="전문가 아이콘 3" class="auth-image-original">
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 3rem;">
+      <a href="https://docs.google.com/forms/d/1DYH6nBeppF5sCkSc0THy55xIr6PNet5riqIQ8UIa1U8/edit" target="_blank" class="cta-primary">지금 수강 신청하기</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <span class="label">커리큘럼</span>
+    <h2>8주 동안 배우는 것들,<br>전부 실무에서 바로 씁니다</h2>
+    <p>이론 최소화, 실습 중심. 수업 끝나고 집에 가는 길에 바로 써볼 수 있는 것만 담았습니다.</p>
+    <div style="margin-top: 2rem;">
+      <div class="curriculum-header">
+        <span>▶</span> 4/29(수) 개강 후 매주 목요일 · 총 8주 · 18:30–20:00
+      </div>
+      <div class="curriculum-body">
+        <div class="curriculum-grid">
+          <div class="curriculum-item"><div class="curriculum-dot"></div>스마트 업무환경 기초 이해</div>
+          <div class="curriculum-item"><div class="curriculum-dot"></div>생성형 AI 이해</div>
+          <div class="curriculum-item"><div class="curriculum-dot"></div>스마트 업무환경 맞춤형 적용</div>
+          <div class="curriculum-item"><div class="curriculum-dot"></div>나만의 AI 비서 만들기</div>
+          <div class="curriculum-item"><div class="curriculum-dot"></div>Notion 이해 및 활용</div>
+          <div class="curriculum-item"><div class="curriculum-dot"></div>나만의 홍보 영상 만들기</div>
+        </div>
+        <div class="special-row">
+          <span class="new-badge">NEW</span>
+          2기 특강: AI 활용 정부 지원 사업 합격 공식 / 상세페이지 제작 자동화
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <span class="label">신청 안내</span>
+    <h2>신청부터 첫 수업까지<br>딱 3단계입니다</h2>
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">수강 신청</div>
+          <div class="step-desc">이메일 또는 QR코드로 신청하시면 확인 후 연락드립니다. 자리가 한정되어 있어 선착순으로 마감됩니다.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">사전 안내 수령</div>
+          <div class="step-desc">개강 전 준비사항과 커리큘럼 상세 내용을 미리 보내드립니다. 노트북 한 대만 챙겨오시면 됩니다.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">교육 당일 — 바로 써먹기 시작</div>
+          <div class="step-desc">수업 끝나고 집에 가는 길부터 쓸 수 있습니다. 매주 목요일 저녁, 8주 뒤의 대표님은 완전히 달라져 있을 겁니다.</div>
+        </div>
+      </div>
+    </div>
+    <table class="info-table">
+      <tr><td>일시</td><td>2026년 4월 29일(수) 18:30 개강 · 이후 매주 목요일</td></tr>
+      <tr><td>장소</td><td>(주) 가꿈미디어 · 파주</td></tr>
+      <tr><td>준비물</td><td>개인 노트북</td></tr>
+      <tr>
+        <td>문의·신청</td>
+        <td>
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <a href="mailto:bobos.digion@gmail.com" style="color: #2563eb; font-weight: 700;">bobos.digion@gmail.com</a>
+            <img src="https://ai.esmplus.com/trendsquad/%ED%8C%8C%EC%A3%BC%EC%8A%A4%EB%A7%88%ED%8A%B8%EC%9B%8C%ED%81%AC2%EA%B8%B0%EC%B0%B8%EA%B0%80%EC%8B%A0%EC%B2%AD%EC%84%9C.png" alt="수강신청 QR코드" style="width: 80px; height: 80px; background: #fff; padding: 4px; border-radius: 8px; border: 1px solid #e2e8f0;">
+          </div>
+        </td>
+      </tr>
+      <tr><td>주최</td><td>가꿈미디어 · 주관 디지:온</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <span class="label">수강생 이야기</span>
+    <h2>수업 중 "이거다!" 했던<br>그 순간들</h2>
+    <div class="quote-list">
+      <div class="quote-card">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">강의 중에 AI로 홍보 문구 실습을 했는데, 제가 30분 고민하던 걸 30초 만에 뽑아내더라고요. 그 순간 손이 떨렸어요. 이걸 왜 이제 알았나 싶었습니다.</p>
+        <p class="quote-name">파주 카페 운영 대표님 · 1기 수료</p>
+      </div>
+      <div class="quote-card">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">유튜브로 혼자 공부하다 포기했는데, 여기서는 내 사업에 직접 대입해서 알려주니까 한 번에 이해됐습니다. 직원 없이 혼자 운영하는데 정말 든든해졌어요.</p>
+        <p class="quote-name">파주 소매업 자영업자 · 1기 수료</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <span class="label warn">지금 결정하셔야 하는 이유</span>
+    <div class="warn-box">
+      <h3>AI 모르는 대표님은 3년 안에 경쟁에서 밀립니다</h3>
+      <p>직원 있는 회사들은 이미 AI로 비용을 줄이고 속도를 올리고 있습니다. 소상공인·자영업자에게 이 격차는 생각보다 훨씬 빠르게 옵니다. 지금 배우지 않으면, 배우려 할 때 이미 늦습니다.</p>
+    </div>
+
+    <h2>8주 뒤, 이렇게 달라집니다</h2>
+    <div class="success-list">
+      <div class="success-item"><span class="check-icon">✓</span>SNS 홍보 글을 AI가 대신 써줘서 작성 시간이 10분으로 줄어든다</div>
+      <div class="success-item"><span class="check-icon">✓</span>나만의 홍보 영상을 직접 만들어 올릴 수 있다</div>
+      <div class="success-item"><span class="check-icon">✓</span>견적서, 안내문, 공지 문서를 AI로 뚝딱 처리한다</div>
+      <div class="success-item"><span class="check-icon">✓</span>정부 지원 사업 서류도 AI로 작성해 합격률을 높인다</div>
+      <div class="success-item"><span class="check-icon">✓</span>직원 없이도 혼자 운영이 되는 사업 구조가 만들어진다</div>
+      <div class="success-item"><span class="check-icon">✓</span>파주 지역 경쟁자들보다 한발 앞선 사장님이 된다</div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <h2>업무 시간을 절반으로 줄이는<br>AI 엔진을 달아드립니다</h2>
+  <p>2026년 4월 29일(수) 18:30 · (주) 가꿈미디어 · 파주<br>자리가 한정되어 있습니다. 지금 바로 신청하세요.</p>
+  <a href="https://docs.google.com/forms/d/1DYH6nBeppF5sCkSc0THy55xIr6PNet5riqIQ8UIa1U8/edit" target="_blank" class="cta-primary">지금 수강 신청하기</a>
+  <p class="final-note">문의: bobos.digion@gmail.com · 주최 가꿈미디어 · 주관 디지:온</p>
+</section>
+
+<footer>
+  파주 AI 스마트워크 2기 역량 강화 풀패키지<br>
+  주최: 가꿈미디어 · 주관: 디지:온<br>
+  문의: <a href="mailto:bobos.digion@gmail.com">bobos.digion@gmail.com</a>
+</footer>
+
+</body>
+</html>
